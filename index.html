@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Divisas - Conversión en Tiempo Real</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>💱 Conversor de Divisas</h1>
+            <p class="subtitle">Conversión en tiempo real de monedas internacionales</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Formulario de Conversión -->
+            <section class="converter-section">
+                <div class="form-group">
+                    <label for="amount">Cantidad</label>
+                    <input 
+                        type="number" 
+                        id="amount" 
+                        placeholder="Ingresa la cantidad" 
+                        min="0.01" 
+                        step="0.01"
+                        required
+                    >
+                    <span class="error-message" id="amountError"></span>
+                </div>
+
+                <div class="currency-container">
+                    <!-- Divisa De -->
+                    <div class="form-group">
+                        <label for="fromCurrency">De</label>
+                        <div class="currency-select-wrapper">
+                            <select id="fromCurrency" required>
+                                <option value="USD">USD - Dólar Estadounidense</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="GBP">GBP - Libra Esterlina</option>
+                                <option value="JPY">JPY - Yen Japonés</option>
+                                <option value="AUD">AUD - Dólar Australiano</option>
+                                <option value="CAD">CAD - Dólar Canadiense</option>
+                                <option value="CHF">CHF - Franco Suizo</option>
+                                <option value="CNY">CNY - Yuan Chino</option>
+                                <option value="SEK">SEK - Corona Sueca</option>
+                                <option value="NZD">NZD - Dólar Neozelandés</option>
+                                <option value="MXN">MXN - Peso Mexicano</option>
+                                <option value="SGD">SGD - Dólar de Singapur</option>
+                                <option value="HKD">HKD - Dólar de Hong Kong</option>
+                                <option value="NOK">NOK - Corona Noruega</option>
+                                <option value="KRW">KRW - Won Surcoreano</option>
+                                <option value="INR">INR - Rupia India</option>
+                                <option value="BRL">BRL - Real Brasileño</option>
+                                <option value="ZAR">ZAR - Rand Sudafricano</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Botón de intercambio -->
+                    <button class="swap-btn" id="swapBtn" title="Intercambiar divisas">
+                        <span>⇄</span>
+                    </button>
+
+                    <!-- Divisa A -->
+                    <div class="form-group">
+                        <label for="toCurrency">A</label>
+                        <div class="currency-select-wrapper">
+                            <select id="toCurrency" required>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="USD">USD - Dólar Estadounidense</option>
+                                <option value="GBP">GBP - Libra Esterlina</option>
+                                <option value="JPY">JPY - Yen Japonés</option>
+                                <option value="AUD">AUD - Dólar Australiano</option>
+                                <option value="CAD">CAD - Dólar Canadiense</option>
+                                <option value="CHF">CHF - Franco Suizo</option>
+                                <option value="CNY">CNY - Yuan Chino</option>
+                                <option value="SEK">SEK - Corona Sueca</option>
+                                <option value="NZD">NZD - Dólar Neozelandés</option>
+                                <option value="MXN">MXN - Peso Mexicano</option>
+                                <option value="SGD">SGD - Dólar de Singapur</option>
+                                <option value="HKD">HKD - Dólar de Hong Kong</option>
+                                <option value="NOK">NOK - Corona Noruega</option>
+                                <option value="KRW">KRW - Won Surcoreano</option>
+                                <option value="INR">INR - Rupia India</option>
+                                <option value="BRL">BRL - Real Brasileño</option>
+                                <option value="ZAR">ZAR - Rand Sudafricano</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón de conversión -->
+                <button class="convert-btn" id="convertBtn">
+                    <span id="btnText">Convertir</span>
+                    <span class="spinner" id="spinner" style="display: none;"></span>
+                </button>
+            </section>
+
+            <!-- Resultado -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-box">
+                    <div class="result-item">
+                        <span class="result-label" id="fromLabel">-</span>
+                        <p class="result-value" id="fromValue">-</p>
+                    </div>
+                    <div class="result-arrow">→</div>
+                    <div class="result-item">
+                        <span class="result-label" id="toLabel">-</span>
+                        <p class="result-value" id="toValue">-</p>
+                    </div>
+                </div>
+
+                <!-- Tasa de cambio -->
+                <div class="exchange-rate">
+                    <p id="exchangeRateText">-</p>
+                    <p class="last-update" id="lastUpdate">-</p>
+                </div>
+            </section>
+
+            <!-- Mensajes de error -->
+            <div class="error-box" id="errorBox" style="display: none;">
+                <p id="errorText">-</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Tasas de cambio obtenidas en tiempo real | Última actualización: <span id="footerTime">-</span></p>
+            <p class="powered-by">Powered by ExchangeRate-API</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
